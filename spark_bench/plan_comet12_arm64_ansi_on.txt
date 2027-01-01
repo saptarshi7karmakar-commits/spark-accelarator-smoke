@@ -1,0 +1,15 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 1
+   +- *(1) CometColumnarToRow
+      +- CometHashAggregate [region#65L, count#76L, sum#77L], [Final], [region#65L], [count(1), sum(amount#66L)]
+         +- AQEShuffleRead coalesced
+            +- ShuffleQueryStage 0
+               +- CometExchange hashpartitioning(region#65L, 200), ENSURE_REQUIREMENTS, CometNativeShuffle, [plan_id=343]
+                  +- CometHashAggregate [region#65L, amount#66L], [Partial], [region#65L], [partial_count(1), partial_sum(amount#66L)]
+                     +- CometNativeScan parquet [region#65L,amount#66L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint>
++- == Initial Plan ==
+   CometHashAggregate [region#65L, count#76L, sum#77L], [Final], [region#65L], [count(1), sum(amount#66L)]
+   +- CometExchange hashpartitioning(region#65L, 200), ENSURE_REQUIREMENTS, CometNativeShuffle, [plan_id=343]
+      +- CometHashAggregate [region#65L, amount#66L], [Partial], [region#65L], [partial_count(1), partial_sum(amount#66L)]
+         +- CometNativeScan parquet [region#65L,amount#66L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint>

@@ -1,0 +1,44 @@
+{
+  "label": "comet12_arm64_ansi_off",
+  "spark": "4.0.5",
+  "ansi": "false",
+  "plugins": "org.apache.spark.CometPlugin",
+  "median_s": 0.048,
+  "all_s": [
+    0.065,
+    0.05,
+    0.047,
+    0.047,
+    0.048
+  ],
+  "native_ops": [
+    "CometColumnarToRow",
+    "CometHashAggregate",
+    "CometExchange",
+    "CometHashAggregate",
+    "CometNativeScan"
+  ],
+  "jvm_ops": [],
+  "rows": [
+    [
+      "0",
+      "2500",
+      "12495000"
+    ],
+    [
+      "1",
+      "2500",
+      "12497500"
+    ],
+    [
+      "2",
+      "2500",
+      "12500000"
+    ],
+    [
+      "3",
+      "2500",
+      "12502500"
+    ]
+  ]
+}

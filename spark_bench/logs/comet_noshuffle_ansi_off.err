@@ -1,0 +1,104 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+27/01/01 11:51:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+27/01/01 11:51:30 INFO SparkContext: Running Spark version 4.0.5
+27/01/01 11:51:30 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, amd64
+27/01/01 11:51:30 INFO SparkContext: Java version 17.0.20.1
+27/01/01 11:51:30 INFO ResourceUtils: ==============================================================
+27/01/01 11:51:30 INFO ResourceUtils: No custom resources configured for spark.driver.
+27/01/01 11:51:30 INFO ResourceUtils: ==============================================================
+27/01/01 11:51:30 INFO SparkContext: Submitted application: bench-comet_noshuffle_ansi_off
+27/01/01 11:51:31 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 2048, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+27/01/01 11:51:31 INFO ResourceProfile: Limiting resource is cpu
+27/01/01 11:51:31 INFO ResourceProfileManager: Added ResourceProfile id: 0
+27/01/01 11:51:31 INFO SecurityManager: Changing view acls to: root
+27/01/01 11:51:31 INFO SecurityManager: Changing modify acls to: root
+27/01/01 11:51:31 INFO SecurityManager: Changing view acls groups to: root
+27/01/01 11:51:31 INFO SecurityManager: Changing modify acls groups to: root
+27/01/01 11:51:31 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 11:51:31 INFO Utils: Successfully started service 'sparkDriver' on port 36573.
+27/01/01 11:51:31 INFO SparkEnv: Registering MapOutputTracker
+27/01/01 11:51:31 INFO SparkEnv: Registering BlockManagerMaster
+27/01/01 11:51:31 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+27/01/01 11:51:31 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+27/01/01 11:51:31 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+27/01/01 11:51:31 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2634a7f6-843a-401a-9d74-b82dd3467096
+27/01/01 11:51:31 INFO SparkEnv: Registering OutputCommitCoordinator
+27/01/01 11:51:31 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+27/01/01 11:51:31 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+27/01/01 11:51:31 INFO SparkContext: Added JAR file:///jars/comet-spark-spark4.0_2.13-1.3.0.jar at spark://4ef16cb07b35:36573/jars/comet-spark-spark4.0_2.13-1.3.0.jar with timestamp 1798804290951
+27/01/01 11:51:31 INFO CometDriverPlugin: CometDriverPlugin init
+27/01/01 11:51:31 INFO BaseAllocator: Debug mode disabled. Enable with the VM option -Darrow.memory.debug.allocator=true.
+27/01/01 11:51:31 INFO CheckAllocator: Allocation manager type not specified, inferred Unsafe from the classpath at jar:file:/jars/comet-spark-spark4.0_2.13-1.3.0.jar!/org/apache/comet/shaded/arrow/memory/unsafe/DefaultAllocationManagerFactory.class
+27/01/01 11:51:32 INFO NativeBase: Couldn't locate log file from either COMET_CONF_DIR or comet.log.file.path. Using default log configuration with INFO log level which emits to stderr
+27/01/01 11:51:32 INFO core/src/lib.rs: Comet native library version 1.3.0 initialized
+27/01/01 11:51:32 WARN NativeBase: Comet's native library uses timezone database 2025b, but the JVM uses 2026b. Local times that Comet computes natively can differ from Spark's in timezones whose rules changed between these versions.
+27/01/01 11:51:32 INFO NativeBase: Setting system property arrow.enable_unsafe_memory_access to true
+27/01/01 11:51:32 INFO NativeBase: Setting system property arrow.enable_null_check_for_get to false
+27/01/01 11:51:32 INFO CometDriverPlugin: Auto-set spark.shuffle.manager=org.apache.spark.sql.comet.execution.shuffle.CometShuffleManager
+27/01/01 11:51:32 INFO CometDriverPlugin: Setting spark.sql.extensions=org.apache.comet.CometSparkSessionExtensions
+27/01/01 11:51:32 INFO CometDriverPlugin: Comet metrics reporting is disabled. Set spark.comet.metrics.enabled=true to enable.
+27/01/01 11:51:32 INFO DriverPluginContainer: Initialized driver component for plugin org.apache.spark.CometPlugin.
+27/01/01 11:51:32 INFO SecurityManager: Changing view acls to: root
+27/01/01 11:51:32 INFO SecurityManager: Changing modify acls to: root
+27/01/01 11:51:32 INFO SecurityManager: Changing view acls groups to: root
+27/01/01 11:51:32 INFO SecurityManager: Changing modify acls groups to: root
+27/01/01 11:51:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 11:51:32 INFO Executor: Starting executor ID driver on host 4ef16cb07b35
+27/01/01 11:51:32 INFO Executor: OS info Linux, 7.0.14-linuxkit, amd64
+27/01/01 11:51:32 INFO Executor: Java version 17.0.20.1
+27/01/01 11:51:32 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): 'file:/jars/comet-spark-spark4.0_2.13-1.3.0.jar,file:/work/comet-spark-spark4.0_2.13-1.3.0.jar'
+27/01/01 11:51:32 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@36c78517 for default.
+27/01/01 11:51:32 INFO CometExecutorPlugin: CometExecutorPlugin init
+27/01/01 11:51:32 INFO ExecutorPluginContainer: Initialized executor component for plugin org.apache.spark.CometPlugin.
+27/01/01 11:51:32 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44801.
+27/01/01 11:51:32 INFO NettyBlockTransferService: Server created on 4ef16cb07b35:44801
+27/01/01 11:51:32 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+27/01/01 11:51:32 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 4ef16cb07b35, 44801, None)
+27/01/01 11:51:32 INFO BlockManagerMasterEndpoint: Registering block manager 4ef16cb07b35:44801 with 2.4 GiB RAM, BlockManagerId(driver, 4ef16cb07b35, 44801, None)
+27/01/01 11:51:32 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 4ef16cb07b35, 44801, None)
+27/01/01 11:51:32 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 4ef16cb07b35, 44801, None)
+27/01/01 11:51:34 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+27/01/01 11:51:34 INFO SharedState: Warehouse path is 'file:/work/spark-warehouse'.
+27/01/01 11:51:34 INFO InMemoryFileIndex: It took 38 ms to list leaf files for 1 paths.
+27/01/01 11:51:34 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 11:51:35 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 11:51:35 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 11:51:35 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 11:51:35 INFO DAGScheduler: Missing parents: List()
+27/01/01 11:51:35 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 11:51:35 INFO MemoryStore: MemoryStore started with capacity 2.4 GiB
+27/01/01 11:51:35 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 11:51:35 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
+27/01/01 11:51:35 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
+27/01/01 11:51:35 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 11:51:35 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+27/01/01 11:51:35 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (4ef16cb07b35,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 11:51:35 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+27/01/01 11:51:35 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 2089 bytes result sent to driver
+27/01/01 11:51:35 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 447 ms on 4ef16cb07b35 (executor driver) (1/1)
+27/01/01 11:51:35 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+27/01/01 11:51:35 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 551 ms
+27/01/01 11:51:35 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 11:51:35 INFO TaskSchedulerImpl: Canceling stage 0
+27/01/01 11:51:35 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+27/01/01 11:51:35 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 583.078709 ms
+27/01/01 11:51:36 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 11:51:36 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 11:51:36 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 11:51:36 INFO DAGScheduler: Registering RDD 2 (collect at /work/harness.py:34) as input to shuffle 0
+27/01/01 11:51:36 INFO DAGScheduler: Got map stage job 1 (collect at /work/harness.py:34) with 2 output partitions
+27/01/01 11:51:36 INFO DAGScheduler: Final stage: ShuffleMapStage 1 (collect at /work/harness.py:34)
+27/01/01 11:51:36 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 11:51:36 INFO DAGScheduler: Missing parents: List()
+27/01/01 11:51:36 INFO DAGScheduler: Submitting ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:34), which has no missing parents
+27/01/01 11:51:36 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 11:51:36 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 11:51:36 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+27/01/01 11:51:36 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 11:51:36 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
+27/01/01 11:51:36 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (4ef16cb07b35,executor driver, partition 0, PROCESS_LOCAL, 10021 bytes) 
+27/01/01 11:51:36 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 2) (4ef16cb07b35,executor driver, partition 1, PROCESS_LOCAL, 10021 bytes) 
+27/01/01 11:51:36 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+27/01/01 11:51:36 INFO Executor: Running task 1.0 in stage 1.0 (TID 2)
+27/01/01 11:51:36 INFO core/src/execution/jni_api.rs: Comet tokio runtime: using spark.executor.cores=2 worker threads

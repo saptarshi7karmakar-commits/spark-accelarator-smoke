@@ -1,0 +1,44 @@
+{
+  "label": "vanilla_ansi_off",
+  "spark": "4.0.5",
+  "ansi": "false",
+  "plugins": "",
+  "median_s": 0.233,
+  "all_s": [
+    0.33,
+    0.233,
+    0.232,
+    0.518,
+    0.224
+  ],
+  "native_ops": [],
+  "jvm_ops": [
+    "HashAggregate",
+    "Exchange",
+    "HashAggregate",
+    "ColumnarToRow",
+    "FileScan"
+  ],
+  "rows": [
+    [
+      "0",
+      "2500",
+      "12495000"
+    ],
+    [
+      "1",
+      "2500",
+      "12497500"
+    ],
+    [
+      "2",
+      "2500",
+      "12500000"
+    ],
+    [
+      "3",
+      "2500",
+      "12502500"
+    ]
+  ]
+}

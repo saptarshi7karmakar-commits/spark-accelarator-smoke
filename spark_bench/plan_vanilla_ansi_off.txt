@@ -1,0 +1,15 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 1
+   +- *(2) HashAggregate(keys=[region#74L], functions=[count(1), sum(amount#75L)], output=[region#74L, cnt#76L, total#77L])
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 0
+            +- Exchange hashpartitioning(region#74L, 200), ENSURE_REQUIREMENTS, [plan_id=235]
+               +- *(1) HashAggregate(keys=[region#74L], functions=[partial_count(1), partial_sum(amount#75L)], output=[region#74L, count#85L, sum#86L])
+                  +- *(1) ColumnarToRow
+                     +- FileScan parquet [region#74L,amount#75L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint>
++- == Initial Plan ==
+   HashAggregate(keys=[region#74L], functions=[count(1), sum(amount#75L)], output=[region#74L, cnt#76L, total#77L])
+   +- Exchange hashpartitioning(region#74L, 200), ENSURE_REQUIREMENTS, [plan_id=221]
+      +- HashAggregate(keys=[region#74L], functions=[partial_count(1), partial_sum(amount#75L)], output=[region#74L, count#85L, sum#86L])
+         +- FileScan parquet [region#74L,amount#75L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint>

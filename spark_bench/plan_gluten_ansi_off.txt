@@ -1,0 +1,18 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 1
+   +- VeloxColumnarToRow
+      +- ^(2) HashAggregateTransformer(keys=[region#84L], functions=[count(1), sum(amount#85L)], isStreamingAgg=false, output=[region#84L, cnt#86L, total#87L])
+         +- ^(2) InputIteratorTransformer[region#84L, count#95L, sum#96L]
+            +- AQEShuffleRead coalesced
+               +- ShuffleQueryStage 0
+                  +- ColumnarExchange hashpartitioning(region#84L, 200), ENSURE_REQUIREMENTS, [region#84L, count#95L, sum#96L], [plan_id=1465], [shuffle_writer_type=hash], [output=[region#84: bigint, count#95: bigint, sum#96: bigint]]
+                     +- VeloxResizeBatches
+                        +- ^(1) ProjectExecTransformer [hash(region#84L, 42) AS hash_partition_key#99, region#84L, count#95L, sum#96L]
+                           +- ^(1) FlushableHashAggregateTransformer(keys=[region#84L], functions=[partial_count(1), partial_sum(amount#85L)], isStreamingAgg=false, output=[region#84L, count#95L, sum#96L])
+                              +- ^(1) FileFileSourceScanExecTransformer parquet [region#84L,amount#85L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint> NativeFilters: []
++- == Initial Plan ==
+   HashAggregate(keys=[region#84L], functions=[count(1), sum(amount#85L)], output=[region#84L, cnt#86L, total#87L])
+   +- Exchange hashpartitioning(region#84L, 200), ENSURE_REQUIREMENTS, [plan_id=1379]
+      +- HashAggregate(keys=[region#84L], functions=[partial_count(1), partial_sum(amount#85L)], output=[region#84L, count#95L, sum#96L])
+         +- FileScan parquet [region#84L,amount#85L] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/work/data/in], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<region:bigint,amount:bigint>
