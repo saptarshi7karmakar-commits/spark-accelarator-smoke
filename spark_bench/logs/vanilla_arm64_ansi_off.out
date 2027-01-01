@@ -3,13 +3,13 @@
   "spark": "4.0.5",
   "ansi": "false",
   "plugins": "",
-  "median_s": 0.063,
+  "median_s": 0.079,
   "all_s": [
-    0.108,
-    0.064,
-    0.063,
-    0.059,
-    0.053
+    0.109,
+    0.069,
+    0.079,
+    0.084,
+    0.079
   ],
   "native_ops": [],
   "jvm_ops": [
@@ -40,5 +40,201 @@
       "2500",
       "12502500"
     ]
-  ]
+  ],
+  "ansi_checks": {
+    "overflow": {
+      "status": "ok",
+      "value": "-9223372036854775808",
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:-9223372036854775808",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "divide_by_zero": {
+      "status": "ok",
+      "value": null,
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:None",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "invalid_cast": {
+      "status": "ok",
+      "value": null,
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:None",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "overflow_join_agg": {
+      "status": "ok",
+      "value": [
+        [
+          "0",
+          "-9223372036854775805"
+        ],
+        [
+          "1",
+          "101"
+        ],
+        [
+          "2",
+          "202"
+        ],
+        [
+          "3",
+          "303"
+        ]
+      ],
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:[['0', '-9223372036854775805'], ['1', '101'], ['2', '202'], ['3', '303']]",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "divide_by_zero_join_agg": {
+      "status": "ok",
+      "value": [
+        [
+          "0",
+          "0",
+          "None"
+        ],
+        [
+          "1",
+          "2500",
+          "4998.5"
+        ],
+        [
+          "2",
+          "2500",
+          "2499.5"
+        ],
+        [
+          "3",
+          "2500",
+          "1999.8"
+        ]
+      ],
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:[['0', '0', 'None'], ['1', '2500', '4998.5'], ['2', '2500', '2499.5'], ['3', '2500', '1999.8']]",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "invalid_cast_join_agg": {
+      "status": "ok",
+      "value": [
+        [
+          "0",
+          "0",
+          "None"
+        ],
+        [
+          "1",
+          "2500",
+          "109"
+        ],
+        [
+          "2",
+          "2500",
+          "208"
+        ],
+        [
+          "3",
+          "2500",
+          "309"
+        ]
+      ],
+      "error_class": null,
+      "error_message": null,
+      "expected": "value:[['0', '0', 'None'], ['1', '2500', '109'], ['2', '2500', '208'], ['3', '2500', '309']]",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    }
+  }
 }

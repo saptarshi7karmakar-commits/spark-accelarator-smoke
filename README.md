@@ -1,44 +1,63 @@
 # Spark Accelerator Smoke Tests (Spark 4.0.5)
 
-Smoke-test suite for verifying native execution and output correctness across **Vanilla Spark 4.0.5**, **Apache DataFusion Comet** (1.2.0 and 1.3.0), and **Apache Gluten** (1.8.0, Velox backend) — with particular focus on Spark 4's default ANSI mode (`spark.sql.ansi.enabled=true`) and native-to-JVM operator fallbacks.
+Smoke-test suite for verifying native execution, operator fallbacks, output correctness, and ANSI runtime error semantics across **Vanilla Spark 4.0.5**, **Apache DataFusion Comet** (`1.2.0` and `1.3.0`), and **Apache Gluten** (`1.8.0`, Velox backend) — with particular focus on Spark 4's default ANSI mode (`spark.sql.ansi.enabled=true`).
 
-> **Note:** This is a **smoke test**, not a performance benchmark. On 10,000 rows, JVM/native scheduling and shuffle setup overhead dominate elapsed time.
+> **Note:** This is a **smoke test**, not a performance benchmark. On 10,000 rows, scheduling, JVM/native initialization, and shuffle setup overhead dominate elapsed time, so timings cannot be used to rank engines. A larger dataset with joins is the planned next test for performance evaluation.
 
 ## Repository Layout
 
 ```text
+Dockerfile              # Spark 4.0.5 image with Comet 1.2/1.3 & Gluten 1.8 (amd64) JARs
 spark_bench/
-├── harness.py          # Single-engine PySpark runner: timings, plan parsing, row verification
-├── run_matrix.sh       # Generates test Parquet data and runs the engine/ANSI matrix via spark-submit
-├── SUMMARY.md          # Detailed summary of passing test runs
-├── data/in/            # Generated Parquet input dataset (10,000 rows)
-├── result_<label>.json # Per-run JSON reports (timings, native/JVM ops, sorted result rows)
-├── plan_<label>.txt    # Per-run final AQE and initial Spark execution plans
-└── logs/               # Data-generation and per-run stdout/stderr logs
+├── harness.py          # Single-engine PySpark runner: timings, plan parsing, row & ANSI checks
+├── run_matrix.sh       # Generates test Parquet data and runs arm64/amd64 engine/ANSI suites
+└── SUMMARY.md          # Reproducible matrix summary, ANSI check matrix, and observations
 ```
 
 ## How It Works
 
-[harness.py](spark_bench/harness.py) runs **one engine per process** (all plugins, JARs, and memory settings are passed via `spark-submit`, never hardcoded in the script):
+[harness.py](spark_bench/harness.py) runs **one engine per process** (plugins, JARs, and memory settings are passed via `spark-submit`, never hardcoded in the script):
 
-1. Runs a Parquet read + grouped aggregation query across `--warmups` + `--runs` iterations:
+1. **Aggregation check:** Runs a Parquet read + grouped aggregation query across `--warmups` + `--runs` iterations:
    ```python
    df = (spark.read.parquet(args.input).groupBy("region")
          .agg(F.count("*").alias("cnt"), F.sum("amount").alias("total")))
    rows = df.collect()
    ```
-2. Extracts the `== Final Plan ==` section of `df._jdf.queryExecution().executedPlan().toString()`, strips wrapper nodes (`AdaptiveSparkPlan`, `ResultQueryStage`, `ShuffleQueryStage`, `BroadcastQueryStage`, `TableCacheQueryStage`, `AQEShuffleRead`, `InputAdapter`, `ReusedExchange`), and classifies each remaining operator with:
+   Sorted stringified rows are compared against the Vanilla Spark baseline (`vanilla_arm64_ansi_on` for `arm64`, `vanilla_ansi_on` for `amd64`).
+2. **Plan parsing & operator classification:** Extracts the `== Final Plan ==` section of `df._jdf.queryExecution().executedPlan().toString()`, strips wrapper nodes (`AdaptiveSparkPlan`, `ResultQueryStage`, `ShuffleQueryStage`, `BroadcastQueryStage`, `TableCacheQueryStage`, `AQEShuffleRead`, `InputAdapter`, `ReusedExchange`), and classifies each remaining operator with:
    ```python
    "Comet" in op or "Transformer" in op or "Velox" in op or op == "ColumnarExchange"
    ```
-3. Writes `result_<label>.json` and `plan_<label>.txt`, and prints the JSON report to stdout.
+3. **ANSI error-behavior checks (`--ansi-checks`):** Tests six runtime error paths using non-equality predicates over Parquet columns (and, for the join+agg cases, a second dimension Parquet dataset `--dim-input` with a `merge` join hint) so Catalyst cannot constant-fold them on the driver:
+   - **`overflow`:** `min(amount + 9223372036854775807)` where `amount > 0`
+     - `ansi=true` → expects `ARITHMETIC_OVERFLOW` error
+     - `ansi=false` → expects `"-9223372036854775808"`
+   - **`divide_by_zero`:** `max(cast(amount as double) / cast(region as double))` where `region < 1 AND amount > 0`
+     - `ansi=true` → expects `DIVIDE_BY_ZERO` error
+     - `ansi=false` → expects `null`
+   - **`invalid_cast`:** `max(cast(concat(cast(amount as string), 'x') as int))` where `amount > 0`
+     - `ansi=true` → expects `CAST_INVALID_INPUT` error
+     - `ansi=false` → expects `null`
+   - **`overflow_join_agg`:** Sort-merge join `base` (`amount > 0`) with `dim` on `region`, then `groupBy("region").agg(min(amount + offset_val))`
+     - `ansi=true` → expects `ARITHMETIC_OVERFLOW` error
+     - `ansi=false` → expects `[['0', '-9223372036854775805'], ['1', '101'], ['2', '202'], ['3', '303']]`
+   - **`divide_by_zero_join_agg`:** Sort-merge join `base` (`amount > 0`) with `dim` on `region`, then `groupBy("region").agg(count(v), max(v))` for `v = double(amount) / double(divisor)`
+     - `ansi=true` → expects `DIVIDE_BY_ZERO` error
+     - `ansi=false` → expects `[['0', '0', 'None'], ['1', '2500', '4998.5'], ['2', '2500', '2499.5'], ['3', '2500', '1999.8']]`
+   - **`invalid_cast_join_agg`:** Sort-merge join `base` (`amount > 0`) with `dim` on `region`, then `groupBy("region").agg(count(v), max(v))` for `v = int(concat(code, string(amount % 10)))`
+     - `ansi=true` → expects `CAST_INVALID_INPUT` error
+     - `ansi=false` → expects `[['0', '0', 'None'], ['1', '2500', '109'], ['2', '2500', '208'], ['3', '2500', '309']]`
 
-### Test Setup & Dataset
+   Each check records status, error class/message (or value), pass/fail against the active ANSI mode, and the check's own `native_ops`/`jvm_ops`.
+4. **Outputs:** Writes `result_<label>.json` and `plan_<label>.txt`, and prints the JSON report to stdout.
+
+## Test Setup & Reference Dataset
 
 - **Docker image:** `apache/spark:4.0.5-scala2.13-java17-python3-ubuntu`
-- **Dataset:** 10,000 rows written to Parquet (`/work/data/in`) with `region = id % 4` and `amount = id`
-- **Runner settings:** `--master local[2]`, `--warmups 1`, `--runs 5`
-- **Expected output rows** (matched 100% across all 11 passing runs):
+- **Dataset:** 10,000 rows written to Parquet with `region = id % 4` and `amount = id`
+- **Defaults:** 1 warmup, 5 measured iterations, ANSI checks enabled
+- **Expected reference rows** (defined by the Vanilla Spark 4.0.5 baseline runs `vanilla_arm64_ansi_on` and `vanilla_ansi_on`):
   ```json
   [
     ["0", "2500", "12495000"],
@@ -50,52 +69,96 @@ spark_bench/
 
 ## Usage
 
-### Run the full matrix
+### Build & run with Docker (recommended)
 
-[run_matrix.sh](spark_bench/run_matrix.sh) expects the Spark container paths (`/opt/spark/bin/spark-submit`, `/work`, and accelerator JARs in `/jars/`):
-
-- Comet JAR: `/jars/comet-spark-spark4.0_2.13-1.3.0.jar`
-- Gluten JAR: `/jars/gluten-velox-bundle-spark4.0_2.13-linux_amd64-1.8.0.jar`
+[Dockerfile](Dockerfile) packages `apache/spark:4.0.5-scala2.13-java17-python3-ubuntu` together with Comet `1.3.0` and `1.2.0` JARs (multi-arch), Gluten `1.8.0` Velox bundle (`linux_amd64`, included automatically on `amd64` or forced via `--build-arg INCLUDE_GLUTEN=true`), and the harness scripts in `/work`.
 
 ```bash
-bash /work/run_matrix.sh
+# arm64 (Vanilla Spark 4.0.5 + Comet 1.3.0 + Comet 1.2.0)
+docker build -t spark-accel-smoke:arm64 .
+docker run --rm -v "$(pwd)/spark_bench:/work" spark-accel-smoke:arm64 --suite arm64
+
+# amd64 (Vanilla Spark 4.0.5 + Gluten 1.8.0 Velox + Comet JARs)
+docker build --platform linux/amd64 -t spark-accel-smoke:amd64 .
+docker run --rm --platform linux/amd64 -v "$(pwd)/spark_bench:/work" spark-accel-smoke:amd64 --suite amd64
+```
+
+To run a single engine inside the built container, override the command:
+
+```bash
+docker run --rm -v "$(pwd)/spark_bench:/work" spark-accel-smoke:arm64 \
+  /opt/spark/bin/spark-submit --master local[2] \
+  --conf spark.sql.ansi.enabled=true \
+  /work/harness.py --label vanilla_arm64_ansi_on \
+  --input /work/data/in --dim-input /work/data/dim --warmups 1 --runs 5 --ansi-checks
+```
+
+### Run the matrix script directly
+
+[run_matrix.sh](spark_bench/run_matrix.sh) covers both architectures and auto-detects the current platform by default (`--suite auto`). All paths and runner settings can be overridden via environment variables:
+
+| Env var | Default | Description |
+| :--- | :--- | :--- |
+| `SPARK_SUBMIT` | `/opt/spark/bin/spark-submit` | Path to `spark-submit` |
+| `WORK_DIR` | `/work` | Directory containing `harness.py` and receiving outputs |
+| `JARS_DIR` | `/jars` | Directory containing accelerator JARs |
+| `COMET_JAR` | `$JARS_DIR/comet-spark-spark4.0_2.13-1.3.0.jar` | Comet 1.3.0 JAR |
+| `COMET12_JAR` | `$JARS_DIR/comet-spark-spark4.0_2.13-1.2.0.jar` | Comet 1.2.0 JAR |
+| `GLUTEN_JAR` | `$JARS_DIR/gluten-velox-bundle-spark4.0_2.13-linux_amd64-1.8.0.jar` | Gluten 1.8.0 Velox bundle JAR (`linux_amd64`) |
+| `INPUT` | `$WORK_DIR/data/in` | Parquet input path |
+| `DIM_INPUT` | `$WORK_DIR/data/dim` | Dimension Parquet input path for join+agg ANSI checks |
+| `MASTER` | `local[2]` | Spark master URL |
+| `WARMUPS` | `1` | Unmeasured warmup iterations |
+| `RUNS` | `5` | Measured iterations |
+| `ANSI_CHECKS` | `1` | Set to `0` (or pass `--no-ansi-checks`) to skip ANSI error probes |
+| `SUITE` | `auto` | `auto`, `arm64`, `amd64`, or `all` |
+
+```bash
+# Auto-detect architecture (arm64: Vanilla + Comet 1.3.0 + Comet 1.2.0; amd64: Vanilla + Gluten 1.8.0)
+bash spark_bench/run_matrix.sh
+
+# Run a specific suite explicitly
+bash spark_bench/run_matrix.sh --suite arm64
+bash spark_bench/run_matrix.sh --suite amd64
+bash spark_bench/run_matrix.sh --suite all
 ```
 
 ### Run a single engine directly
 
 ```bash
-/opt/spark/bin/spark-submit \
-  --master 'local[2]' \
+"$SPARK_SUBMIT" \
+  --master "$MASTER" \
   --conf spark.sql.ansi.enabled=true \
-  /work/harness.py \
+  spark_bench/harness.py \
   --label vanilla_ansi_on \
-  --input /work/data/in \
+  --input "$INPUT" \
   --warmups 1 \
-  --runs 5
+  --runs 5 \
+  --ansi-checks
 ```
 
 ### Engine Configurations
 
 Configurations used in [run_matrix.sh](spark_bench/run_matrix.sh):
 
-- **Apache DataFusion Comet**
+- **Apache DataFusion Comet (1.2.0 & 1.3.0)**
   ```text
-  --jars /jars/comet-spark-spark4.0_2.13-1.3.0.jar
-  --conf spark.driver.extraClassPath=/jars/comet-spark-spark4.0_2.13-1.3.0.jar
-  --conf spark.executor.extraClassPath=/jars/comet-spark-spark4.0_2.13-1.3.0.jar
+  --jars <COMET_JAR>
+  --conf spark.driver.extraClassPath=<COMET_JAR>
+  --conf spark.executor.extraClassPath=<COMET_JAR>
   --conf spark.plugins=org.apache.spark.CometPlugin
   --conf spark.comet.enabled=true
   --conf spark.comet.exec.enabled=true
-  --conf spark.comet.explainFallback.enabled=true
+  --conf spark.comet.explain.fallback.enabled=true
   --conf spark.shuffle.manager=org.apache.spark.sql.comet.execution.shuffle.CometShuffleManager
   --conf spark.memory.offHeap.enabled=true
   --conf spark.memory.offHeap.size=2g
   ```
-- **Apache Gluten (Velox backend)**
+- **Apache Gluten (1.8.0, Velox backend, `linux_amd64`)**
   ```text
-  --jars /jars/gluten-velox-bundle-spark4.0_2.13-linux_amd64-1.8.0.jar
-  --conf spark.driver.extraClassPath=/jars/gluten-velox-bundle-spark4.0_2.13-linux_amd64-1.8.0.jar
-  --conf spark.executor.extraClassPath=/jars/gluten-velox-bundle-spark4.0_2.13-linux_amd64-1.8.0.jar
+  --jars <GLUTEN_JAR>
+  --conf spark.driver.extraClassPath=<GLUTEN_JAR>
+  --conf spark.executor.extraClassPath=<GLUTEN_JAR>
   --conf spark.plugins=org.apache.gluten.GlutenPlugin
   --conf spark.shuffle.manager=org.apache.spark.shuffle.sort.ColumnarShuffleManager
   --conf spark.memory.offHeap.enabled=true
@@ -109,69 +172,49 @@ Configurations used in [run_matrix.sh](spark_bench/run_matrix.sh):
 | :--- | :---: | ---: | :--- |
 | `--label` | Yes | — | Run identifier used for output filenames and Spark app name |
 | `--input` | Yes | — | Path to input Parquet dataset |
+| `--dim-input` | No | `None` | Optional path to dimension Parquet dataset for join+agg ANSI checks |
 | `--warmups` | No | `1` | Number of unmeasured warmup iterations |
 | `--runs` | No | `5` | Number of timed iterations (median reported) |
+| `--ansi-checks` | No | `false` | Run overflow, divide-by-zero, and invalid-cast ANSI probes |
 
-## Results Summary
-
-Full details are recorded in [spark_bench/SUMMARY.md](spark_bench/SUMMARY.md).
-
-### A. Native `linux/arm64` (Vanilla vs. DataFusion Comet 1.3.0 & 1.2.0)
-
-| Label | Engine | ANSI | Median (s) | All runs (s) | Native ops | JVM ops | Rows match |
-| :--- | :--- | :--- | ---: | :--- | ---: | ---: | :---: |
-| `vanilla_arm64_ansi_on` | Vanilla Spark 4.0.5 | `true` | 0.066 | `[0.099, 0.067, 0.066, 0.053, 0.06]` | 0 | 5 | Yes |
-| `vanilla_arm64_ansi_off` | Vanilla Spark 4.0.5 | `false` | 0.063 | `[0.108, 0.064, 0.063, 0.059, 0.053]` | 0 | 5 | Yes |
-| `comet_arm64_ansi_on` | Comet 1.3.0 | `true` | 0.064 | `[0.085, 0.074, 0.059, 0.064, 0.053]` | 5 | 0 | Yes |
-| `comet_arm64_ansi_off` | Comet 1.3.0 | `false` | 0.050 | `[0.094, 0.051, 0.05, 0.042, 0.042]` | 5 | 0 | Yes |
-| `comet12_arm64_ansi_on` | Comet 1.2.0 | `true` | 0.064 | `[0.076, 0.073, 0.059, 0.051, 0.064]` | 5 | 0 | Yes |
-| `comet12_arm64_ansi_off` | Comet 1.2.0 | `false` | 0.048 | `[0.065, 0.05, 0.047, 0.047, 0.048]` | 5 | 0 | Yes |
-
-### B. Emulated `linux/amd64` (Vanilla vs. Apache Gluten 1.8.0 Velox)
-
-Gluten 1.8.0's official binary distribution (`apache-gluten-1.8.0-bin-spark-4.0.tar.gz`) ships `linux_amd64` native libraries only, so these runs executed under Docker Rosetta `linux/amd64` emulation alongside matching `linux/amd64` vanilla baselines. **Do not compare absolute timings directly between Table A (`arm64` native) and Table B (`amd64` emulated).**
-
-| Label | Engine | ANSI | Median (s) | All runs (s) | Native ops | JVM ops | Rows match |
-| :--- | :--- | :--- | ---: | :--- | ---: | ---: | :---: |
-| `vanilla_ansi_on` | Vanilla Spark 4.0.5 | `true` | 0.237 | `[0.264, 0.237, 0.193, 0.202, 0.42]` | 0 | 5 | Yes |
-| `vanilla_ansi_off` | Vanilla Spark 4.0.5 | `false` | 0.233 | `[0.33, 0.233, 0.232, 0.518, 0.224]` | 0 | 5 | Yes |
-| `gluten_ansi_on` | Gluten 1.8.0 (default `ansiFallback=true`) | `true` | 0.298 | `[0.307, 0.298, 0.562, 0.255, 0.193]` | 0 | 5 | Yes |
-| `gluten_ansi_off` | Gluten 1.8.0 | `false` | 0.346 | `[0.358, 0.346, 0.494, 0.212, 0.153]` | 8 | 0 | Yes |
-| `gluten_ansi_on_no_fallback` | Gluten 1.8.0 (`spark.gluten.sql.ansiFallback.enabled=false`) | `true` | 0.285 | `[0.327, 0.418, 0.285, 0.213, 0.187]` | 8 | 0 | Yes |
-
-## Key Observations
-
-- **DataFusion Comet (1.2.0 & 1.3.0):** Kept all 5 operators native under both `ansi=true` and `ansi=false` (`CometColumnarToRow`, `CometHashAggregate`, `CometExchange`, `CometHashAggregate`, `CometNativeScan`).
-- **Gluten 1.8.0 (Velox):** Fell back 100% to vanilla JVM operators under default Spark 4 ANSI mode (`ansi=true`, default `ansiFallback=true`). With `ansi=false` or `spark.gluten.sql.ansiFallback.enabled=false`, all 8 operators ran natively via Velox (`VeloxColumnarToRow`, `HashAggregateTransformer`, `InputIteratorTransformer`, `ColumnarExchange`, `VeloxResizeBatches`, `ProjectExecTransformer`, `FlushableHashAggregateTransformer`, `FileFileSourceScanExecTransformer`).
-- **Correctness & operator classification:** All 11 passing runs matched the exact reference rows, and `is_native()` in [harness.py](spark_bench/harness.py) cleanly separated native and JVM operators across Comet 1.2.0/1.3.0 and Gluten 1.8.0.
-
-## Output Format
+## Output Schema
 
 Each run writes:
 
 - `result_<label>.json`:
   ```json
   {
-    "label": "comet_arm64_ansi_on",
+    "label": "<label>",
     "spark": "4.0.5",
     "ansi": "true",
-    "plugins": "org.apache.spark.CometPlugin",
-    "median_s": 0.064,
-    "all_s": [0.085, 0.074, 0.059, 0.064, 0.053],
-    "native_ops": [
-      "CometColumnarToRow",
-      "CometHashAggregate",
-      "CometExchange",
-      "CometHashAggregate",
-      "CometNativeScan"
-    ],
+    "plugins": "<spark.plugins>",
+    "median_s": 0.0,
+    "all_s": [0.0],
+    "native_ops": [],
     "jvm_ops": [],
-    "rows": [
-      ["0", "2500", "12495000"],
-      ["1", "2500", "12497500"],
-      ["2", "2500", "12500000"],
-      ["3", "2500", "12502500"]
-    ]
+    "rows": [["0", "2500", "12495000"], "..."],
+    "ansi_checks": {
+      "overflow": {
+        "status": "error",
+        "value": null,
+        "error_class": "ARITHMETIC_OVERFLOW",
+        "error_message": "...",
+        "expected": "error:ARITHMETIC_OVERFLOW",
+        "passed": true,
+        "native_ops": [],
+        "jvm_ops": []
+      },
+      "divide_by_zero": { "...": "..." },
+      "invalid_cast": { "...": "..." }
+    }
   }
   ```
+  (`ansi_checks` is included when `--ansi-checks` is passed.)
 - `plan_<label>.txt`: Full string output of `executedPlan()` (both `== Final Plan ==` and `== Initial Plan ==`).
+
+## Results & Key Findings
+
+See [spark_bench/SUMMARY.md](spark_bench/SUMMARY.md) for the full 11-run matrix summary, ANSI check pass/fail table (scalar and `*_join_agg`), and operator-fallback observations — including:
+
+- **Comet 1.2.0 & 1.3.0 (`arm64`):** 100% native execution (`Comet*`) across baseline, scalar, and sort-merge join+agg checks. Under `ansi=true`, `overflow` and `invalid_cast` surface exact Spark 4 error classes, while `divide_by_zero` and `divide_by_zero_join_agg` throw `SparkArithmeticException: [DIVIDE_BY_ZERO]` in the JVM but surface `'NoneType' object has no attribute 'contextType'` in PySpark (see [result_comet_arm64_ansi_on.json](spark_bench/result_comet_arm64_ansi_on.json)).
+- **Gluten 1.8.0 Velox (`amd64`):** Falls back 100% to JVM under default `ansi=true` (`ansiFallback=true`) with `6/6` pass, runs 100% native with `ansi=false` (`6/6` pass), and under `ansiFallback.enabled=false` raises `VeloxUserError` instead of Spark 4 structured error classes (`0/6` error-class match).

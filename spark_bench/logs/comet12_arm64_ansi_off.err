@@ -1,540 +1,1145 @@
 WARNING: Using incubator modules: jdk.incubator.vector
-27/01/01 12:06:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+27/01/01 14:36:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-27/01/01 12:06:23 INFO SparkContext: Running Spark version 4.0.5
-27/01/01 12:06:23 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
-27/01/01 12:06:23 INFO SparkContext: Java version 17.0.20.1
-27/01/01 12:06:23 INFO ResourceUtils: ==============================================================
-27/01/01 12:06:23 INFO ResourceUtils: No custom resources configured for spark.driver.
-27/01/01 12:06:23 INFO ResourceUtils: ==============================================================
-27/01/01 12:06:23 INFO SparkContext: Submitted application: bench-comet12_arm64_ansi_off
-27/01/01 12:06:23 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 2048, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
-27/01/01 12:06:23 INFO ResourceProfile: Limiting resource is cpu
-27/01/01 12:06:23 INFO ResourceProfileManager: Added ResourceProfile id: 0
-27/01/01 12:06:23 INFO SecurityManager: Changing view acls to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing modify acls to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing view acls groups to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing modify acls groups to: root
-27/01/01 12:06:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
-27/01/01 12:06:23 INFO Utils: Successfully started service 'sparkDriver' on port 45391.
-27/01/01 12:06:23 INFO SparkEnv: Registering MapOutputTracker
-27/01/01 12:06:23 INFO SparkEnv: Registering BlockManagerMaster
-27/01/01 12:06:23 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
-27/01/01 12:06:23 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
-27/01/01 12:06:23 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
-27/01/01 12:06:23 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d605ebf0-6846-4302-89bd-620aeae52574
-27/01/01 12:06:23 INFO SparkEnv: Registering OutputCommitCoordinator
-27/01/01 12:06:23 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
-27/01/01 12:06:23 INFO Utils: Successfully started service 'SparkUI' on port 4040.
-27/01/01 12:06:23 INFO SparkContext: Added JAR file:///jars/comet-spark-spark4.0_2.13-1.2.0.jar at spark://7e96c6f21330:45391/jars/comet-spark-spark4.0_2.13-1.2.0.jar with timestamp 1798805183729
-27/01/01 12:06:23 INFO CometDriverPlugin: CometDriverPlugin init
-27/01/01 12:06:23 INFO BaseAllocator: Debug mode disabled. Enable with the VM option -Darrow.memory.debug.allocator=true.
-27/01/01 12:06:23 INFO DefaultAllocationManagerOption: allocation manager type not specified, using netty as the default type
-27/01/01 12:06:23 INFO CheckAllocator: Using DefaultAllocationManager at memory/unsafe/DefaultAllocationManagerFactory.class
-27/01/01 12:06:23 INFO CometDriverPlugin: Setting spark.sql.extensions=org.apache.comet.CometSparkSessionExtensions
-27/01/01 12:06:23 INFO CometDriverPlugin: Comet metrics reporting is disabled. Set spark.comet.metrics.enabled=true to enable.
-27/01/01 12:06:23 INFO DriverPluginContainer: Initialized driver component for plugin org.apache.spark.CometPlugin.
-27/01/01 12:06:23 INFO SecurityManager: Changing view acls to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing modify acls to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing view acls groups to: root
-27/01/01 12:06:23 INFO SecurityManager: Changing modify acls groups to: root
-27/01/01 12:06:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing view acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: Changing modify acls groups to: root
-27/01/01 12:06:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY; RPC SSL disabled
-27/01/01 12:06:24 INFO Executor: Starting executor ID driver on host 7e96c6f21330
-27/01/01 12:06:24 INFO Executor: OS info Linux, 7.0.14-linuxkit, aarch64
-27/01/01 12:06:24 INFO Executor: Java version 17.0.20.1
-27/01/01 12:06:24 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): 'file:/jars/comet-spark-spark4.0_2.13-1.2.0.jar,file:/work/comet-spark-spark4.0_2.13-1.2.0.jar'
-27/01/01 12:06:24 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@19a419e2 for default.
-27/01/01 12:06:24 INFO CometExecutorPlugin: CometExecutorPlugin init
-27/01/01 12:06:24 INFO ExecutorPluginContainer: Initialized executor component for plugin org.apache.spark.CometPlugin.
-27/01/01 12:06:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33643.
-27/01/01 12:06:24 INFO NettyBlockTransferService: Server created on 7e96c6f21330:33643
-27/01/01 12:06:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
-27/01/01 12:06:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 7e96c6f21330, 33643, None)
-27/01/01 12:06:24 INFO BlockManagerMasterEndpoint: Registering block manager 7e96c6f21330:33643 with 2.4 GiB RAM, BlockManagerId(driver, 7e96c6f21330, 33643, None)
-27/01/01 12:06:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 7e96c6f21330, 33643, None)
-27/01/01 12:06:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 7e96c6f21330, 33643, None)
-27/01/01 12:06:24 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
-27/01/01 12:06:24 INFO SharedState: Warehouse path is 'file:/work/spark-warehouse'.
-27/01/01 12:06:24 INFO InMemoryFileIndex: It took 11 ms to list leaf files for 1 paths.
-27/01/01 12:06:25 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:25 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:25 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:25 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:25 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:25 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:25 INFO MemoryStore: MemoryStore started with capacity 2.4 GiB
-27/01/01 12:06:25 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:25 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:25 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:25 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:25 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
-27/01/01 12:06:25 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:25 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
-27/01/01 12:06:25 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 2089 bytes result sent to driver
-27/01/01 12:06:25 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 128 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:25 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
-27/01/01 12:06:25 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 168 ms
-27/01/01 12:06:25 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:25 INFO TaskSchedulerImpl: Canceling stage 0
-27/01/01 12:06:25 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
-27/01/01 12:06:25 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 181.251375 ms
-27/01/01 12:06:25 INFO NativeBase: Couldn't locate log file from either COMET_CONF_DIR or comet.log.file.path. Using default log configuration with INFO log level which emits to stderr
-27/01/01 12:06:25 INFO core/src/lib.rs: Comet native library version 1.2.0 initialized
-27/01/01 12:06:25 WARN NativeBase: Comet's native library uses timezone database 2025b, but the JVM uses 2026b. Local times that Comet computes natively can differ from Spark's in timezones whose rules changed between these versions.
-27/01/01 12:06:25 INFO NativeBase: Setting system property arrow.enable_unsafe_memory_access to true
-27/01/01 12:06:25 INFO NativeBase: Setting system property arrow.enable_null_check_for_get to false
-27/01/01 12:06:25 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:25 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:25 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 2 (collect at /work/harness.py:34) as input to shuffle 0
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 1 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 1 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9941 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 2) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9941 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 1.0 (TID 2)
-27/01/01 12:06:26 INFO core/src/execution/jni_api.rs: Comet tokio runtime: using spark.executor.cores=2 worker threads
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 1.0 (TID 2). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 9484 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 2) in 50 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 51 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 1 (collect at /work/harness.py:34) finished in 65 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(0, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO CodeGenerator: Code generated in 57.393959 ms
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 2 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 3 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[6] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 3 (MapPartitionsRDD[6] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 3.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 3) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 3.0 (TID 3)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 4 ms
-27/01/01 12:06:26 INFO CodeGenerator: Code generated in 6.30475 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 3.0 (TID 3). 10659 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 3) in 55 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 3 (collect at /work/harness.py:34) finished in 64 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 3
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 2 finished: collect at /work/harness.py:34, took 68.916666 ms
-27/01/01 12:06:26 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
-27/01/01 12:06:26 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:26 INFO DAGScheduler: Got job 3 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[8] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[8] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 4) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 4.0 (TID 4)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 4.0 (TID 4). 2003 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 4) in 8 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 4.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 4
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 3 finished: parquet at NativeMethodAccessorImpl.java:0, took 15.020291 ms
-27/01/01 12:06:26 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:26 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:26 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 9 (collect at /work/harness.py:34) as input to shuffle 1
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 4 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 5 (CometNativeShuffleInputRDD[9] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 5 (CometNativeShuffleInputRDD[9] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 5.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 5) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9941 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 6) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9941 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 5.0 (TID 5)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 5.0 (TID 6)
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 5.0 (TID 6). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 5.0 (TID 5). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 6) in 10 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 5) in 11 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 5.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 5 (collect at /work/harness.py:34) finished in 14 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(1, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 5 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 7 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[13] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[13] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 7) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 7.0 (TID 7)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 7.0 (TID 7). 10702 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 7) in 10 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 7 (collect at /work/harness.py:34) finished in 14 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 7
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 5 finished: collect at /work/harness.py:34, took 16.848667 ms
-27/01/01 12:06:26 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
-27/01/01 12:06:26 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:26 INFO DAGScheduler: Got job 6 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 8 (MapPartitionsRDD[15] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 8 (MapPartitionsRDD[15] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 8.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 8) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 8.0 (TID 8)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 8.0 (TID 8). 2003 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 8) in 9 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 8.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0) finished in 15 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 8
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 8: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 6 finished: parquet at NativeMethodAccessorImpl.java:0, took 17.101917 ms
-27/01/01 12:06:26 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:26 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:26 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 16 (collect at /work/harness.py:34) as input to shuffle 2
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 7 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 9 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 9 (CometNativeShuffleInputRDD[16] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 9 (CometNativeShuffleInputRDD[16] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 9.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 9) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 10) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 9.0 (TID 9)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 9.0 (TID 10)
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 9.0 (TID 10). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 9.0 (TID 9). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 10) in 8 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 9) in 9 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 9 (collect at /work/harness.py:34) finished in 11 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(2, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 8 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 11 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 10)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 11 (MapPartitionsRDD[20] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 11 (MapPartitionsRDD[20] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 11.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 11) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 11.0 (TID 11)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 11.0 (TID 11). 10659 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 11) in 6 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 11.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 11 (collect at /work/harness.py:34) finished in 8 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 11
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 11: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 8 finished: collect at /work/harness.py:34, took 10.208917 ms
-27/01/01 12:06:26 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
-27/01/01 12:06:26 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:26 INFO DAGScheduler: Got job 9 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 12 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 12 (MapPartitionsRDD[22] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 12 (MapPartitionsRDD[22] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 12.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 12) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 12.0 (TID 12)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 12.0 (TID 12). 2003 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 12) in 15 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 12.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 12 (parquet at NativeMethodAccessorImpl.java:0) finished in 22 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 12
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 12: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 9 finished: parquet at NativeMethodAccessorImpl.java:0, took 24.699917 ms
-27/01/01 12:06:26 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:26 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:26 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 23 (collect at /work/harness.py:34) as input to shuffle 3
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 10 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 13 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 13 (CometNativeShuffleInputRDD[23] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 13 (CometNativeShuffleInputRDD[23] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 13.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 13.0 (TID 13) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 13.0 (TID 14) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 13.0 (TID 13)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 13.0 (TID 14)
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 13.0 (TID 14). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 13.0 (TID 13). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 13.0 (TID 14) in 7 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 13.0 (TID 13) in 8 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 13.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 13 (collect at /work/harness.py:34) finished in 10 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(3, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 11 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 15 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 14)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 15 (MapPartitionsRDD[27] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 15 (MapPartitionsRDD[27] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 15.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 15.0 (TID 15) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 15.0 (TID 15)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 15.0 (TID 15). 10659 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 15.0 (TID 15) in 5 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 15.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 15 (collect at /work/harness.py:34) finished in 9 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 15
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 15: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 11 finished: collect at /work/harness.py:34, took 11.059125 ms
-27/01/01 12:06:26 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
-27/01/01 12:06:26 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:26 INFO DAGScheduler: Got job 12 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 16 (MapPartitionsRDD[29] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 12 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 16 (MapPartitionsRDD[29] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 16.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 16.0 (TID 16) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 16.0 (TID 16)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 16.0 (TID 16). 2089 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 16.0 (TID 16) in 9 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 16.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 12 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 16
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 16: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 12 finished: parquet at NativeMethodAccessorImpl.java:0, took 14.683042 ms
-27/01/01 12:06:26 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:26 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:26 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 30 (collect at /work/harness.py:34) as input to shuffle 4
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 13 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 17 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 17 (CometNativeShuffleInputRDD[30] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 17 (CometNativeShuffleInputRDD[30] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 17.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 17.0 (TID 17) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 17.0 (TID 18) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 17.0 (TID 17)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 17.0 (TID 18)
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 17.0 (TID 18). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 17.0 (TID 17). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 17.0 (TID 18) in 8 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 17.0 (TID 17) in 10 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 17.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 17 (collect at /work/harness.py:34) finished in 12 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(4, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 14 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 19 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 18)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 19 (MapPartitionsRDD[34] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 19 (MapPartitionsRDD[34] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 19.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 19.0 (TID 19) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 19.0 (TID 19)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 19.0 (TID 19). 10659 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 19.0 (TID 19) in 4 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 19.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 19 (collect at /work/harness.py:34) finished in 6 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 14 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 19
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 19: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 14 finished: collect at /work/harness.py:34, took 7.946666 ms
-27/01/01 12:06:26 INFO InMemoryFileIndex: It took 0 ms to list leaf files for 1 paths.
-27/01/01 12:06:26 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
-27/01/01 12:06:26 INFO DAGScheduler: Got job 15 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 20 (parquet at NativeMethodAccessorImpl.java:0)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 20 (MapPartitionsRDD[36] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 41.6 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 20 (MapPartitionsRDD[36] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 20.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 20.0 (TID 20) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 20.0 (TID 20)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 20.0 (TID 20). 2003 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 20.0 (TID 20) in 7 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 20.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 20 (parquet at NativeMethodAccessorImpl.java:0) finished in 11 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 15 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 20
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 20: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 15 finished: parquet at NativeMethodAccessorImpl.java:0, took 11.949583 ms
-27/01/01 12:06:26 INFO FileSourceStrategy: Pushed Filters: 
-27/01/01 12:06:26 INFO FileSourceStrategy: Post-Scan Filters: Set()
-27/01/01 12:06:26 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
-27/01/01 12:06:26 INFO DAGScheduler: Registering RDD 37 (collect at /work/harness.py:34) as input to shuffle 5
-27/01/01 12:06:26 INFO DAGScheduler: Got map stage job 16 (collect at /work/harness.py:34) with 2 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ShuffleMapStage 21 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List()
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ShuffleMapStage 21 (CometNativeShuffleInputRDD[37] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 21 (CometNativeShuffleInputRDD[37] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0, 1))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 21.0 with 2 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 21) (7e96c6f21330,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 1.0 in stage 21.0 (TID 22) (7e96c6f21330,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 21.0 (TID 21)
-27/01/01 12:06:26 INFO Executor: Running task 1.0 in stage 21.0 (TID 22)
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 21.0 (TID 21). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO Executor: Finished task 1.0 in stage 21.0 (TID 22). 9398 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 21) in 7 ms on 7e96c6f21330 (executor driver) (1/2)
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 1.0 in stage 21.0 (TID 22) in 7 ms on 7e96c6f21330 (executor driver) (2/2)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 21.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ShuffleMapStage 21 (collect at /work/harness.py:34) finished in 10 ms
-27/01/01 12:06:26 INFO DAGScheduler: looking for newly runnable stages
-27/01/01 12:06:26 INFO DAGScheduler: running: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: waiting: HashSet()
-27/01/01 12:06:26 INFO DAGScheduler: failed: HashSet()
-27/01/01 12:06:26 INFO ShufflePartitionsUtil: For shuffle(5, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
-27/01/01 12:06:26 INFO SparkContext: Starting job: collect at /work/harness.py:34
-27/01/01 12:06:26 INFO DAGScheduler: Got job 17 (collect at /work/harness.py:34) with 1 output partitions
-27/01/01 12:06:26 INFO DAGScheduler: Final stage: ResultStage 23 (collect at /work/harness.py:34)
-27/01/01 12:06:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 22)
-27/01/01 12:06:26 INFO DAGScheduler: Missing parents: List()
-27/01/01 12:06:26 INFO DAGScheduler: Submitting ResultStage 23 (MapPartitionsRDD[41] at collect at /work/harness.py:34), which has no missing parents
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
-27/01/01 12:06:26 INFO SparkContext: Created broadcast 17 from broadcast at DAGScheduler.scala:1676
-27/01/01 12:06:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 23 (MapPartitionsRDD[41] at collect at /work/harness.py:34) (first 15 tasks are for partitions Vector(0))
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Adding task set 23.0 with 1 tasks resource profile 0
-27/01/01 12:06:26 INFO TaskSetManager: Starting task 0.0 in stage 23.0 (TID 23) (7e96c6f21330,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
-27/01/01 12:06:26 INFO Executor: Running task 0.0 in stage 23.0 (TID 23)
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
-27/01/01 12:06:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
-27/01/01 12:06:26 INFO Executor: Finished task 0.0 in stage 23.0 (TID 23). 10659 bytes result sent to driver
-27/01/01 12:06:26 INFO TaskSetManager: Finished task 0.0 in stage 23.0 (TID 23) in 6 ms on 7e96c6f21330 (executor driver) (1/1)
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Removed TaskSet 23.0 whose tasks have all completed, from pool 
-27/01/01 12:06:26 INFO DAGScheduler: ResultStage 23 (collect at /work/harness.py:34) finished in 12 ms
-27/01/01 12:06:26 INFO DAGScheduler: Job 17 is finished. Cancelling potential speculative or zombie tasks for this job
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Canceling stage 23
-27/01/01 12:06:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 23: Stage finished
-27/01/01 12:06:26 INFO DAGScheduler: Job 17 finished: collect at /work/harness.py:34, took 12.716167 ms
-27/01/01 12:06:26 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
-27/01/01 12:06:26 INFO SparkUI: Stopped Spark web UI at http://7e96c6f21330:4040
-27/01/01 12:06:26 INFO CometDriverPlugin: CometDriverPlugin shutdown
-27/01/01 12:06:26 INFO CometExecutorPlugin: CometExecutorPlugin shutdown
-27/01/01 12:06:26 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
-27/01/01 12:06:26 INFO MemoryStore: MemoryStore cleared
-27/01/01 12:06:26 INFO BlockManager: BlockManager stopped
-27/01/01 12:06:26 INFO BlockManagerMaster: BlockManagerMaster stopped
-27/01/01 12:06:26 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
-27/01/01 12:06:26 INFO SparkContext: Successfully stopped SparkContext
-27/01/01 12:06:27 INFO ShutdownHookManager: Shutdown hook called
-27/01/01 12:06:27 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-9b2e84b2-08a8-422d-9bf5-7ee63a5aa662
-27/01/01 12:06:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-1c72d380-e871-4597-8683-0168d27864d8
-27/01/01 12:06:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-1c72d380-e871-4597-8683-0168d27864d8/pyspark-330e5740-ab5a-4c8c-8fc7-bd40eb5e43d4
-27/01/01 12:06:27 INFO ShutdownHookManager: Deleting directory /tmp/spark-460519d9-c983-49e4-a794-13d82bf35e68
+27/01/01 14:36:28 INFO SparkContext: Running Spark version 4.0.5
+27/01/01 14:36:28 INFO SparkContext: OS info Linux, 7.0.14-linuxkit, aarch64
+27/01/01 14:36:28 INFO SparkContext: Java version 17.0.20.1
+27/01/01 14:36:28 INFO ResourceUtils: ==============================================================
+27/01/01 14:36:28 INFO ResourceUtils: No custom resources configured for spark.driver.
+27/01/01 14:36:28 INFO ResourceUtils: ==============================================================
+27/01/01 14:36:28 INFO SparkContext: Submitted application: bench-comet12_arm64_ansi_off
+27/01/01 14:36:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 2048, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+27/01/01 14:36:28 INFO ResourceProfile: Limiting resource is cpu
+27/01/01 14:36:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 14:36:28 INFO Utils: Successfully started service 'sparkDriver' on port 41851.
+27/01/01 14:36:28 INFO SparkEnv: Registering MapOutputTracker
+27/01/01 14:36:28 INFO SparkEnv: Registering BlockManagerMaster
+27/01/01 14:36:28 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+27/01/01 14:36:28 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+27/01/01 14:36:28 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+27/01/01 14:36:28 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6a264ab7-961c-4474-b0c8-589a8f29727f
+27/01/01 14:36:28 INFO SparkEnv: Registering OutputCommitCoordinator
+27/01/01 14:36:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+27/01/01 14:36:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+27/01/01 14:36:28 INFO SparkContext: Added JAR file:///jars/comet-spark-spark4.0_2.13-1.2.0.jar at spark://c4930110b79b:41851/jars/comet-spark-spark4.0_2.13-1.2.0.jar with timestamp 1798814188722
+27/01/01 14:36:28 INFO CometDriverPlugin: CometDriverPlugin init
+27/01/01 14:36:28 INFO BaseAllocator: Debug mode disabled. Enable with the VM option -Darrow.memory.debug.allocator=true.
+27/01/01 14:36:28 INFO DefaultAllocationManagerOption: allocation manager type not specified, using netty as the default type
+27/01/01 14:36:28 INFO CheckAllocator: Using DefaultAllocationManager at memory/unsafe/DefaultAllocationManagerFactory.class
+27/01/01 14:36:28 INFO CometDriverPlugin: Setting spark.sql.extensions=org.apache.comet.CometSparkSessionExtensions
+27/01/01 14:36:28 INFO CometDriverPlugin: Comet metrics reporting is disabled. Set spark.comet.metrics.enabled=true to enable.
+27/01/01 14:36:28 INFO DriverPluginContainer: Initialized driver component for plugin org.apache.spark.CometPlugin.
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing view acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: Changing modify acls groups to: spark
+27/01/01 14:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+27/01/01 14:36:29 INFO Executor: Starting executor ID driver on host c4930110b79b
+27/01/01 14:36:29 INFO Executor: OS info Linux, 7.0.14-linuxkit, aarch64
+27/01/01 14:36:29 INFO Executor: Java version 17.0.20.1
+27/01/01 14:36:29 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): 'file:/jars/comet-spark-spark4.0_2.13-1.2.0.jar,file:/work/comet-spark-spark4.0_2.13-1.2.0.jar'
+27/01/01 14:36:29 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@3402a42c for default.
+27/01/01 14:36:29 INFO CometExecutorPlugin: CometExecutorPlugin init
+27/01/01 14:36:29 INFO ExecutorPluginContainer: Initialized executor component for plugin org.apache.spark.CometPlugin.
+27/01/01 14:36:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36695.
+27/01/01 14:36:29 INFO NettyBlockTransferService: Server created on c4930110b79b:36695
+27/01/01 14:36:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+27/01/01 14:36:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, c4930110b79b, 36695, None)
+27/01/01 14:36:29 INFO BlockManagerMasterEndpoint: Registering block manager c4930110b79b:36695 with 2.4 GiB RAM, BlockManagerId(driver, c4930110b79b, 36695, None)
+27/01/01 14:36:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, c4930110b79b, 36695, None)
+27/01/01 14:36:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, c4930110b79b, 36695, None)
+27/01/01 14:36:29 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+27/01/01 14:36:29 INFO SharedState: Warehouse path is 'file:/work/spark-warehouse'.
+27/01/01 14:36:29 INFO InMemoryFileIndex: It took 12 ms to list leaf files for 1 paths.
+27/01/01 14:36:30 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:30 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:30 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:30 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:30 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:30 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:30 INFO MemoryStore: MemoryStore started with capacity 2.4 GiB
+27/01/01 14:36:30 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:30 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:30 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:30 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:30 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+27/01/01 14:36:30 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:30 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+27/01/01 14:36:30 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 2089 bytes result sent to driver
+27/01/01 14:36:30 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 143 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:30 INFO TaskSchedulerImpl: Removed TaskSet 0.0 whose tasks have all completed, from pool 
+27/01/01 14:36:30 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 189 ms
+27/01/01 14:36:30 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:30 INFO TaskSchedulerImpl: Canceling stage 0
+27/01/01 14:36:30 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+27/01/01 14:36:30 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 202.229375 ms
+27/01/01 14:36:30 INFO NativeBase: Couldn't locate log file from either COMET_CONF_DIR or comet.log.file.path. Using default log configuration with INFO log level which emits to stderr
+27/01/01 14:36:30 INFO core/src/lib.rs: Comet native library version 1.2.0 initialized
+27/01/01 14:36:30 WARN NativeBase: Comet's native library uses timezone database 2025b, but the JVM uses 2026b. Local times that Comet computes natively can differ from Spark's in timezones whose rules changed between these versions.
+27/01/01 14:36:30 INFO NativeBase: Setting system property arrow.enable_unsafe_memory_access to true
+27/01/01 14:36:30 INFO NativeBase: Setting system property arrow.enable_null_check_for_get to false
+27/01/01 14:36:30 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:30 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 2 (collect at /work/harness.py:204) as input to shuffle 0
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 1 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 1 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 1 (CometNativeShuffleInputRDD[2] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 1.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9941 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 1.0 (TID 2) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9941 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 1.0 (TID 2)
+27/01/01 14:36:31 INFO core/src/execution/jni_api.rs: Comet tokio runtime: using spark.executor.cores=2 worker threads
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 1.0 (TID 2). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 1.0 (TID 2) in 47 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 49 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 1.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 1 (collect at /work/harness.py:204) finished in 64 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(0, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO CodeGenerator: Code generated in 58.975959 ms
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 2 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 3 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 2)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[6] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 3 (MapPartitionsRDD[6] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 3.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 3) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 3.0 (TID 3)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 4 ms
+27/01/01 14:36:31 INFO CodeGenerator: Code generated in 5.999 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 3.0 (TID 3). 10659 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 3) in 48 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 3.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 3 (collect at /work/harness.py:204) finished in 53 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 3
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 2 finished: collect at /work/harness.py:204, took 58.048875 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 3 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[8] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 4 (MapPartitionsRDD[8] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 4) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 4.0 (TID 4)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 4.0 (TID 4). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 4) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 4.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 4 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 4
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 4: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 3 finished: parquet at NativeMethodAccessorImpl.java:0, took 14.754 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 9 (collect at /work/harness.py:204) as input to shuffle 1
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 4 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 5 (CometNativeShuffleInputRDD[9] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 4 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 5 (CometNativeShuffleInputRDD[9] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 5.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 5) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9941 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 6) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9941 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 5.0 (TID 5)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 5.0 (TID 6)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 5.0 (TID 5). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 5.0 (TID 6). 9484 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 5) in 12 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 6) in 12 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 5.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 5 (collect at /work/harness.py:204) finished in 19 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(1, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 5 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 7 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[13] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[13] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 7.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 7) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 7.0 (TID 7)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 7.0 (TID 7). 10702 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 7) in 9 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 7.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 7 (collect at /work/harness.py:204) finished in 11 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 7
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 7: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 5 finished: collect at /work/harness.py:204, took 14.435083 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 6 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 8 (MapPartitionsRDD[15] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 6 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 8 (MapPartitionsRDD[15] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 8.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 8) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 8.0 (TID 8)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 8.0 (TID 8). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 8) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 8.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0) finished in 15 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 8
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 8: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 6 finished: parquet at NativeMethodAccessorImpl.java:0, took 16.911542 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 16 (collect at /work/harness.py:204) as input to shuffle 2
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 7 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 9 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 9 (CometNativeShuffleInputRDD[16] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 9 (CometNativeShuffleInputRDD[16] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 9.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 9) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 10) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 9.0 (TID 9)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 9.0 (TID 10)
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 9.0 (TID 10). 9484 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 9.0 (TID 9). 9441 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 10) in 10 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 9) in 11 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 9.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 9 (collect at /work/harness.py:204) finished in 16 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(2, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 8 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 11 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 10)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 11 (MapPartitionsRDD[20] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 11 (MapPartitionsRDD[20] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 11.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 11) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 11.0 (TID 11)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 11.0 (TID 11). 10659 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 11) in 5 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 11.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 11 (collect at /work/harness.py:204) finished in 8 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 11
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 11: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 8 finished: collect at /work/harness.py:204, took 10.212708 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 9 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 12 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 12 (MapPartitionsRDD[22] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 12 (MapPartitionsRDD[22] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 12.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 12.0 (TID 12) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 12.0 (TID 12)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 12.0 (TID 12). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 12.0 (TID 12) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 12.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 12 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 12
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 12: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 9 finished: parquet at NativeMethodAccessorImpl.java:0, took 14.545458 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 23 (collect at /work/harness.py:204) as input to shuffle 3
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 10 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 13 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 13 (CometNativeShuffleInputRDD[23] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 10 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 13 (CometNativeShuffleInputRDD[23] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 13.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 13.0 (TID 13) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 13.0 (TID 14) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 13.0 (TID 14)
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 13.0 (TID 13)
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 13.0 (TID 14). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 13.0 (TID 13). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 13.0 (TID 14) in 8 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 13.0 (TID 13) in 8 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 13.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 13 (collect at /work/harness.py:204) finished in 12 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(3, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 11 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 15 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 14)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 15 (MapPartitionsRDD[27] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 15 (MapPartitionsRDD[27] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 15.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 15.0 (TID 15) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 15.0 (TID 15)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 15.0 (TID 15). 10659 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 15.0 (TID 15) in 5 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 15.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 15 (collect at /work/harness.py:204) finished in 9 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 15
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 15: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 11 finished: collect at /work/harness.py:204, took 10.378584 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 0 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 12 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 16 (MapPartitionsRDD[29] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 12 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 16 (MapPartitionsRDD[29] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 16.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 16.0 (TID 16) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 16.0 (TID 16)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 16.0 (TID 16). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 16.0 (TID 16) in 7 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 16.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 16 (parquet at NativeMethodAccessorImpl.java:0) finished in 11 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 12 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 16
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 16: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 12 finished: parquet at NativeMethodAccessorImpl.java:0, took 12.894875 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 30 (collect at /work/harness.py:204) as input to shuffle 4
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 13 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 17 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 17 (CometNativeShuffleInputRDD[30] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 17 (CometNativeShuffleInputRDD[30] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 17.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 17.0 (TID 17) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 17.0 (TID 18) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 17.0 (TID 17)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 17.0 (TID 18)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 17.0 (TID 17). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 17.0 (TID 18). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 17.0 (TID 17) in 7 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 17.0 (TID 18) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 17.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 17 (collect at /work/harness.py:204) finished in 12 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(4, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 14 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 19 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 18)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 19 (MapPartitionsRDD[34] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 19 (MapPartitionsRDD[34] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 19.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 19.0 (TID 19) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 19.0 (TID 19)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 19.0 (TID 19). 10659 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 19.0 (TID 19) in 5 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 19.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 19 (collect at /work/harness.py:204) finished in 8 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 14 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 19
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 19: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 14 finished: collect at /work/harness.py:204, took 9.480416 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 1 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 15 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 20 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 20 (MapPartitionsRDD[36] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 20 (MapPartitionsRDD[36] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 20.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 20.0 (TID 20) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 20.0 (TID 20)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 20.0 (TID 20). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 20.0 (TID 20) in 6 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 20.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 20 (parquet at NativeMethodAccessorImpl.java:0) finished in 10 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 15 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 20
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 20: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 15 finished: parquet at NativeMethodAccessorImpl.java:0, took 11.301 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: 
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set()
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 37 (collect at /work/harness.py:204) as input to shuffle 5
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 16 (collect at /work/harness.py:204) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 21 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 21 (CometNativeShuffleInputRDD[37] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 21 (CometNativeShuffleInputRDD[37] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 21.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 21) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 21.0 (TID 22) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 21.0 (TID 21)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 21.0 (TID 22)
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 21.0 (TID 22). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 21.0 (TID 21). 9398 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 21.0 (TID 22) in 7 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 21) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 21.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 21 (collect at /work/harness.py:204) finished in 9 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO ShufflePartitionsUtil: For shuffle(5, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:204
+27/01/01 14:36:31 INFO DAGScheduler: Got job 17 (collect at /work/harness.py:204) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 23 (collect at /work/harness.py:204)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 22)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 23 (MapPartitionsRDD[41] at collect at /work/harness.py:204), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 30.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 13.0 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 17 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 23 (MapPartitionsRDD[41] at collect at /work/harness.py:204) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 23.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 23.0 (TID 23) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 23.0 (TID 23)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (3.1 KiB) non-empty blocks including 2 (3.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 23.0 (TID 23). 10616 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 23.0 (TID 23) in 5 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 23.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 23 (collect at /work/harness.py:204) finished in 6 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 17 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 23
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 23: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 17 finished: collect at /work/harness.py:204, took 7.413208 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 0 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 18 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 24 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 24 (MapPartitionsRDD[43] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 18 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 24 (MapPartitionsRDD[43] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 24.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 24.0 (TID 24) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10033 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 24.0 (TID 24)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 24.0 (TID 24). 2003 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 24.0 (TID 24) in 7 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 24.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 24 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 18 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 24
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 24: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 18 finished: parquet at NativeMethodAccessorImpl.java:0, took 13.796625 ms
+27/01/01 14:36:31 INFO InMemoryFileIndex: It took 0 ms to list leaf files for 1 paths.
+27/01/01 14:36:31 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+27/01/01 14:36:31 INFO DAGScheduler: Got job 19 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 25 (parquet at NativeMethodAccessorImpl.java:0)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 25 (MapPartitionsRDD[45] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 115.9 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 41.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 19 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 25 (MapPartitionsRDD[45] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 25.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 25.0 (TID 25) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 10034 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 25.0 (TID 25)
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 25.0 (TID 25). 2272 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 25.0 (TID 25) in 9 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 25.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 25 (parquet at NativeMethodAccessorImpl.java:0) finished in 13 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 19 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 25
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 25: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 19 finished: parquet at NativeMethodAccessorImpl.java:0, took 14.294416 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: IsNotNull(amount),GreaterThan(amount,0)
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(amount#79L), (amount#79L > 0))
+27/01/01 14:36:31 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:31 INFO DAGScheduler: Registering RDD 46 (collect at /work/harness.py:148) as input to shuffle 6
+27/01/01 14:36:31 INFO DAGScheduler: Got map stage job 20 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ShuffleMapStage 26 (collect at /work/harness.py:148)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ShuffleMapStage 26 (CometNativeShuffleInputRDD[46] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 20 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 26 (CometNativeShuffleInputRDD[46] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 26.0 with 2 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 26.0 (TID 26) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 1.0 in stage 26.0 (TID 27) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 26.0 (TID 26)
+27/01/01 14:36:31 INFO Executor: Running task 1.0 in stage 26.0 (TID 27)
+27/01/01 14:36:31 INFO Executor: Finished task 1.0 in stage 26.0 (TID 27). 8986 bytes result sent to driver
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 26.0 (TID 26). 8986 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 1.0 in stage 26.0 (TID 27) in 7 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 26.0 (TID 26) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 26.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ShuffleMapStage 26 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:31 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:31 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:31 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:31 INFO CodeGenerator: Code generated in 4.394834 ms
+27/01/01 14:36:31 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:31 INFO DAGScheduler: Got job 21 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:31 INFO DAGScheduler: Final stage: ResultStage 28 (collect at /work/harness.py:148)
+27/01/01 14:36:31 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 27)
+27/01/01 14:36:31 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:31 INFO DAGScheduler: Submitting ResultStage 28 (MapPartitionsRDD[50] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 28.6 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 12.5 KiB, free 2.4 GiB)
+27/01/01 14:36:31 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:31 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 28 (MapPartitionsRDD[50] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Adding task set 28.0 with 1 tasks resource profile 0
+27/01/01 14:36:31 INFO TaskSetManager: Starting task 0.0 in stage 28.0 (TID 28) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:31 INFO Executor: Running task 0.0 in stage 28.0 (TID 28)
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Getting 2 (502.0 B) non-empty blocks including 2 (502.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:31 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:31 INFO CodeGenerator: Code generated in 5.154042 ms
+27/01/01 14:36:31 INFO Executor: Finished task 0.0 in stage 28.0 (TID 28). 9956 bytes result sent to driver
+27/01/01 14:36:31 INFO TaskSetManager: Finished task 0.0 in stage 28.0 (TID 28) in 10 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Removed TaskSet 28.0 whose tasks have all completed, from pool 
+27/01/01 14:36:31 INFO DAGScheduler: ResultStage 28 (collect at /work/harness.py:148) finished in 12 ms
+27/01/01 14:36:31 INFO DAGScheduler: Job 21 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Canceling stage 28
+27/01/01 14:36:31 INFO TaskSchedulerImpl: Killing all running tasks in stage 28: Stage finished
+27/01/01 14:36:31 INFO DAGScheduler: Job 21 finished: collect at /work/harness.py:148, took 13.522166 ms
+27/01/01 14:36:31 INFO FileSourceStrategy: Pushed Filters: IsNotNull(region),IsNotNull(amount),LessThan(region,1),GreaterThan(amount,0)
+27/01/01 14:36:31 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(region#78L), isnotnull(amount#79L), (region#78L < 1), (amount#79L > 0))
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 51 (collect at /work/harness.py:148) as input to shuffle 7
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 22 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 29 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 29 (CometNativeShuffleInputRDD[51] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 19.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 8.8 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 29 (CometNativeShuffleInputRDD[51] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 29.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 29.0 (TID 29) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 29.0 (TID 30) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 29.0 (TID 29)
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 29.0 (TID 30)
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 29.0 (TID 29). 8986 bytes result sent to driver
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 29.0 (TID 30). 8986 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 29.0 (TID 29) in 7 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 29.0 (TID 30) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 29.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 29 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.988041 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 23 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 31 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 30)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 31 (MapPartitionsRDD[55] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 28.9 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 12.7 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 23 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 31 (MapPartitionsRDD[55] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 31.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 31.0 (TID 31) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 31.0 (TID 31)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (502.0 B) non-empty blocks including 2 (502.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.922041 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 31.0 (TID 31). 9957 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 31.0 (TID 31) in 10 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 31.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 31 (collect at /work/harness.py:148) finished in 15 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 23 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 31
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 31: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 23 finished: collect at /work/harness.py:148, took 16.402625 ms
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(amount),GreaterThan(amount,0)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(amount#79L), (amount#79L > 0))
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 56 (collect at /work/harness.py:148) as input to shuffle 8
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 24 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 32 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 32 (CometNativeShuffleInputRDD[56] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 24 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 32 (CometNativeShuffleInputRDD[56] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 32.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 32.0 (TID 32) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 32.0 (TID 33) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 32.0 (TID 32)
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 32.0 (TID 33)
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 32.0 (TID 33). 8986 bytes result sent to driver
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 32.0 (TID 32). 8986 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 32.0 (TID 33) in 5 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 32.0 (TID 32) in 5 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 32.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 32 (collect at /work/harness.py:148) finished in 7 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.628541 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 25 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 34 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 33)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 34 (MapPartitionsRDD[60] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 28.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 12.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 34 (MapPartitionsRDD[60] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 34.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 34.0 (TID 34) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 34.0 (TID 34)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (502.0 B) non-empty blocks including 2 (502.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.570834 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 34.0 (TID 34). 9957 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 34.0 (TID 34) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 34.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 34 (collect at /work/harness.py:148) finished in 11 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 25 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 34
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 34: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 25 finished: collect at /work/harness.py:148, took 11.672875 ms
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(amount),GreaterThan(amount,0),IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(amount#79L), (amount#79L > 0), isnotnull(region#78L))
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(region#80L))
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4195627 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 62 (collect at /work/harness.py:148) as input to shuffle 9
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 26 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 35 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 35 (CometNativeShuffleInputRDD[62] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 18.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 35 (CometNativeShuffleInputRDD[62] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 35.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 61 (collect at /work/harness.py:148) as input to shuffle 10
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 27 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 36 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 35.0 (TID 35) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 35.0 (TID 36) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 36 (CometNativeShuffleInputRDD[61] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 18.5 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 35.0 (TID 35)
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 35.0 (TID 36)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 8.5 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 36 (CometNativeShuffleInputRDD[61] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 36.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 35.0 (TID 35). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 35.0 (TID 36). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 36.0 (TID 37) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 36.0 (TID 37)
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 36.0 (TID 38) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9942 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 36.0 (TID 38)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 35.0 (TID 36) in 8 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 35.0 (TID 35) in 8 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 35.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 35 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet(ShuffleMapStage 36)
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 36.0 (TID 37). 8996 bytes result sent to driver
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 36.0 (TID 37) in 4 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 36.0 (TID 38). 8996 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 36.0 (TID 38) in 6 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 36.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 36 (collect at /work/harness.py:148) finished in 13 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(9, 10, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 6.402875 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 28 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 39 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 37, ShuffleMapStage 38)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 39 (MapPartitionsRDD[70] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_28 stored as values in memory (estimated size 35.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_28_piece0 stored as bytes in memory (estimated size 15.1 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 28 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 39 (MapPartitionsRDD[70] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 39.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 39.0 (TID 39) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10384 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 39.0 (TID 39)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1336.0 B) non-empty blocks including 2 (1336.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.368375 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 39.0 (TID 39). 15559 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 39.0 (TID 39) in 17 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 39.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 39 (collect at /work/harness.py:148) finished in 22 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 28 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 39
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 39: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 28 finished: collect at /work/harness.py:148, took 24.254375 ms
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 65 (collect at /work/harness.py:148) as input to shuffle 11
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 29 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 42 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 40, ShuffleMapStage 41)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 42 (CometNativeShuffleInputRDD[65] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_29 stored as values in memory (estimated size 35.7 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_29_piece0 stored as bytes in memory (estimated size 15.3 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 29 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 42 (CometNativeShuffleInputRDD[65] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 42.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 42.0 (TID 40) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10084 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 42.0 (TID 40)
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 2.281542 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1336.0 B) non-empty blocks including 2 (1336.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 42.0 (TID 40). 17369 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 42.0 (TID 40) in 12 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 42.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 42 (collect at /work/harness.py:148) finished in 16 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(11, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.346334 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 30 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 46 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 45)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 46 (MapPartitionsRDD[74] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_30 stored as values in memory (estimated size 45.3 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_30_piece0 stored as bytes in memory (estimated size 18.7 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 30 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 46 (MapPartitionsRDD[74] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 46.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 46.0 (TID 41) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 46.0 (TID 41)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 1 (1002.0 B) non-empty blocks including 1 (1002.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.046958 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 46.0 (TID 41). 17779 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 46.0 (TID 41) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 46.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 46 (collect at /work/harness.py:148) finished in 11 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 30 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 46
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 46: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 30 finished: collect at /work/harness.py:148, took 11.384417 ms
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(amount),GreaterThan(amount,0),IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(amount#79L), (amount#79L > 0), isnotnull(region#78L))
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(region#80L))
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4195627 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 75 (collect at /work/harness.py:148) as input to shuffle 12
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 32 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 47 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 47 (CometNativeShuffleInputRDD[75] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_31 stored as values in memory (estimated size 18.4 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_31_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 31 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 47 (CometNativeShuffleInputRDD[75] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 47.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 76 (collect at /work/harness.py:148) as input to shuffle 13
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 31 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 48 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 47.0 (TID 42) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 47.0 (TID 43) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 48 (CometNativeShuffleInputRDD[76] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 47.0 (TID 43)
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 47.0 (TID 42)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_32 stored as values in memory (estimated size 18.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_32_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 32 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 48 (CometNativeShuffleInputRDD[76] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 48.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 47.0 (TID 43). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 47.0 (TID 42). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 48.0 (TID 44) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 48.0 (TID 44)
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 48.0 (TID 45) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9943 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 48.0 (TID 45)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 47.0 (TID 42) in 8 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 47.0 (TID 43) in 8 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 47.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 47 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet(ShuffleMapStage 48)
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 48.0 (TID 44). 8996 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 48.0 (TID 44) in 5 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 48.0 (TID 45). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 48.0 (TID 45) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 48.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 48 (collect at /work/harness.py:148) finished in 12 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(13, 12, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 33 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 51 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 49, ShuffleMapStage 50)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 51 (MapPartitionsRDD[84] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_33 stored as values in memory (estimated size 35.3 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_33_piece0 stored as bytes in memory (estimated size 15.2 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 33 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 51 (MapPartitionsRDD[84] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 51.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 51.0 (TID 46) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10384 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 51.0 (TID 46)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1306.0 B) non-empty blocks including 2 (1306.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 51.0 (TID 46). 15559 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 51.0 (TID 46) in 7 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 51.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 51 (collect at /work/harness.py:148) finished in 11 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 33 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 51
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 51: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 33 finished: collect at /work/harness.py:148, took 12.958458 ms
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 79 (collect at /work/harness.py:148) as input to shuffle 14
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 34 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 54 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 52, ShuffleMapStage 53)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 54 (CometNativeShuffleInputRDD[79] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_34 stored as values in memory (estimated size 36.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_34_piece0 stored as bytes in memory (estimated size 15.5 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 34 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 54 (CometNativeShuffleInputRDD[79] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 54.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 54.0 (TID 47) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10084 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 54.0 (TID 47)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1306.0 B) non-empty blocks including 2 (1306.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 54.0 (TID 47). 17369 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 54.0 (TID 47) in 6 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 54.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 54 (collect at /work/harness.py:148) finished in 8 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(14, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 3.184459 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 35 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 58 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 57)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 58 (MapPartitionsRDD[88] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_35 stored as values in memory (estimated size 45.9 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_35_piece0 stored as bytes in memory (estimated size 19.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 35 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 58 (MapPartitionsRDD[88] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 58.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 58.0 (TID 48) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 58.0 (TID 48)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 1 (1295.0 B) non-empty blocks including 1 (1295.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 2.901667 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 58.0 (TID 48). 17790 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 58.0 (TID 48) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 58.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 58 (collect at /work/harness.py:148) finished in 11 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 35 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 58
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 58: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 35 finished: collect at /work/harness.py:148, took 11.513708 ms
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(amount),GreaterThan(amount,0),IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(amount#79L), (amount#79L > 0), isnotnull(region#78L))
+27/01/01 14:36:32 INFO FileSourceStrategy: Pushed Filters: IsNotNull(region)
+27/01/01 14:36:32 INFO FileSourceStrategy: Post-Scan Filters: Set(isnotnull(region#80L))
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4195627 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO CometScanExec: Planning scan with bin packing, max size: 4215237 bytes, open cost is considered as scanning 4194304 bytes.
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 89 (collect at /work/harness.py:148) as input to shuffle 15
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 36 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 59 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 59 (CometNativeShuffleInputRDD[89] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_36 stored as values in memory (estimated size 18.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_36_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 36 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 59 (CometNativeShuffleInputRDD[89] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 59.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 90 (collect at /work/harness.py:148) as input to shuffle 16
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 37 (collect at /work/harness.py:148) with 2 output partitions
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 59.0 (TID 49) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 60 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List()
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 59.0 (TID 50) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 60 (CometNativeShuffleInputRDD[90] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 59.0 (TID 50)
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 59.0 (TID 49)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_37 stored as values in memory (estimated size 18.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_37_piece0 stored as bytes in memory (estimated size 8.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 37 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 60 (CometNativeShuffleInputRDD[90] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0, 1))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 60.0 with 2 tasks resource profile 0
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 59.0 (TID 50). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 59.0 (TID 49). 9039 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 60.0 (TID 51) (c4930110b79b,executor driver, partition 0, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 60.0 (TID 51)
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 1.0 in stage 60.0 (TID 52) (c4930110b79b,executor driver, partition 1, PROCESS_LOCAL, 9944 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 1.0 in stage 60.0 (TID 52)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 59.0 (TID 50) in 7 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 59.0 (TID 49) in 8 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 59.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 59 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet(ShuffleMapStage 60)
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 60.0 (TID 51). 8996 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 60.0 (TID 51) in 5 ms on c4930110b79b (executor driver) (1/2)
+27/01/01 14:36:32 INFO Executor: Finished task 1.0 in stage 60.0 (TID 52). 8996 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 1.0 in stage 60.0 (TID 52) in 7 ms on c4930110b79b (executor driver) (2/2)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 60.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 60 (collect at /work/harness.py:148) finished in 12 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(16, 15, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 38 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 63 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 61, ShuffleMapStage 62)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 63 (MapPartitionsRDD[98] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_38 stored as values in memory (estimated size 35.4 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_38_piece0 stored as bytes in memory (estimated size 15.3 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 38 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 63 (MapPartitionsRDD[98] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 63.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 63.0 (TID 53) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10384 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 63.0 (TID 53)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1472.0 B) non-empty blocks including 2 (1472.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 63.0 (TID 53). 15559 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 63.0 (TID 53) in 7 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 63.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 63 (collect at /work/harness.py:148) finished in 11 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 38 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 63
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 63: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 38 finished: collect at /work/harness.py:148, took 12.733958 ms
+27/01/01 14:36:32 INFO DAGScheduler: Registering RDD 93 (collect at /work/harness.py:148) as input to shuffle 17
+27/01/01 14:36:32 INFO DAGScheduler: Got map stage job 39 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ShuffleMapStage 66 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 64, ShuffleMapStage 65)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ShuffleMapStage 66 (CometNativeShuffleInputRDD[93] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_39 stored as values in memory (estimated size 36.1 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_39_piece0 stored as bytes in memory (estimated size 15.6 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 39 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 66 (CometNativeShuffleInputRDD[93] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 66.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 66.0 (TID 54) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10084 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 66.0 (TID 54)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (45.7 KiB) non-empty blocks including 2 (45.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 2 (1472.0 B) non-empty blocks including 2 (1472.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 66.0 (TID 54). 17369 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 66.0 (TID 54) in 6 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 66.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ShuffleMapStage 66 (collect at /work/harness.py:148) finished in 8 ms
+27/01/01 14:36:32 INFO DAGScheduler: looking for newly runnable stages
+27/01/01 14:36:32 INFO DAGScheduler: running: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: waiting: HashSet()
+27/01/01 14:36:32 INFO DAGScheduler: failed: HashSet()
+27/01/01 14:36:32 INFO ShufflePartitionsUtil: For shuffle(17, advisory target size: 67108864, actual target size 1048576, minimum partition size: 1048576
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 2.873709 ms
+27/01/01 14:36:32 INFO SparkContext: Starting job: collect at /work/harness.py:148
+27/01/01 14:36:32 INFO DAGScheduler: Got job 40 (collect at /work/harness.py:148) with 1 output partitions
+27/01/01 14:36:32 INFO DAGScheduler: Final stage: ResultStage 70 (collect at /work/harness.py:148)
+27/01/01 14:36:32 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 69)
+27/01/01 14:36:32 INFO DAGScheduler: Missing parents: List()
+27/01/01 14:36:32 INFO DAGScheduler: Submitting ResultStage 70 (MapPartitionsRDD[102] at collect at /work/harness.py:148), which has no missing parents
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_40 stored as values in memory (estimated size 46.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO MemoryStore: Block broadcast_40_piece0 stored as bytes in memory (estimated size 19.0 KiB, free 2.4 GiB)
+27/01/01 14:36:32 INFO SparkContext: Created broadcast 40 from broadcast at DAGScheduler.scala:1676
+27/01/01 14:36:32 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 70 (MapPartitionsRDD[102] at collect at /work/harness.py:148) (first 15 tasks are for partitions Vector(0))
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Adding task set 70.0 with 1 tasks resource profile 0
+27/01/01 14:36:32 INFO TaskSetManager: Starting task 0.0 in stage 70.0 (TID 55) (c4930110b79b,executor driver, partition 0, NODE_LOCAL, 10360 bytes) 
+27/01/01 14:36:32 INFO Executor: Running task 0.0 in stage 70.0 (TID 55)
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Getting 1 (1215.0 B) non-empty blocks including 1 (1215.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+27/01/01 14:36:32 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+27/01/01 14:36:32 INFO CodeGenerator: Code generated in 2.904084 ms
+27/01/01 14:36:32 INFO Executor: Finished task 0.0 in stage 70.0 (TID 55). 17788 bytes result sent to driver
+27/01/01 14:36:32 INFO TaskSetManager: Finished task 0.0 in stage 70.0 (TID 55) in 8 ms on c4930110b79b (executor driver) (1/1)
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Removed TaskSet 70.0 whose tasks have all completed, from pool 
+27/01/01 14:36:32 INFO DAGScheduler: ResultStage 70 (collect at /work/harness.py:148) finished in 10 ms
+27/01/01 14:36:32 INFO DAGScheduler: Job 40 is finished. Cancelling potential speculative or zombie tasks for this job
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Canceling stage 70
+27/01/01 14:36:32 INFO TaskSchedulerImpl: Killing all running tasks in stage 70: Stage finished
+27/01/01 14:36:32 INFO DAGScheduler: Job 40 finished: collect at /work/harness.py:148, took 11.057792 ms
+27/01/01 14:36:32 INFO SparkContext: SparkContext is stopping with exitCode 0 from stop at NativeMethodAccessorImpl.java:0.
+27/01/01 14:36:32 INFO SparkUI: Stopped Spark web UI at http://c4930110b79b:4040
+27/01/01 14:36:32 INFO CometDriverPlugin: CometDriverPlugin shutdown
+27/01/01 14:36:32 INFO CometExecutorPlugin: CometExecutorPlugin shutdown
+27/01/01 14:36:32 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+27/01/01 14:36:32 INFO MemoryStore: MemoryStore cleared
+27/01/01 14:36:32 INFO BlockManager: BlockManager stopped
+27/01/01 14:36:32 INFO BlockManagerMaster: BlockManagerMaster stopped
+27/01/01 14:36:32 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+27/01/01 14:36:32 INFO SparkContext: Successfully stopped SparkContext
+27/01/01 14:36:32 INFO ShutdownHookManager: Shutdown hook called
+27/01/01 14:36:32 INFO ShutdownHookManager: Deleting directory /tmp/spark-e5d7a511-7e90-4646-81d3-ae32ececd646
+27/01/01 14:36:32 INFO ShutdownHookManager: Deleting directory /tmp/spark-f8ba6ec2-9018-49c8-bc90-134c878cfd3d
+27/01/01 14:36:32 INFO ShutdownHookManager: Deleting directory /tmp/artifacts-07ee3a5a-36dd-4089-b6a3-4cf70754a22c
+27/01/01 14:36:32 INFO ShutdownHookManager: Deleting directory /tmp/spark-e5d7a511-7e90-4646-81d3-ae32ececd646/pyspark-799d2ac7-bdfe-47f2-92a0-09d5e60909b1
