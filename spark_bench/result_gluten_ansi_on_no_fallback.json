@@ -3,13 +3,13 @@
   "spark": "4.0.5",
   "ansi": "true",
   "plugins": "org.apache.gluten.GlutenPlugin",
-  "median_s": 0.285,
+  "median_s": 0.258,
   "all_s": [
-    0.327,
-    0.418,
-    0.285,
-    0.213,
-    0.187
+    0.377,
+    0.258,
+    0.238,
+    0.518,
+    0.193
   ],
   "native_ops": [
     "VeloxColumnarToRow",
@@ -43,5 +43,154 @@
       "2500",
       "12502500"
     ]
-  ]
+  ],
+  "ansi_checks": {
+    "overflow": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o206.collectToPython.",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "FlushableHashAggregateTransformer",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "HashAggregate"
+      ]
+    },
+    "divide_by_zero": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o242.collectToPython.",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "FlushableHashAggregateTransformer",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "HashAggregate"
+      ]
+    },
+    "invalid_cast": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o272.collectToPython.",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "FlushableHashAggregateTransformer",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "HashAggregate"
+      ]
+    },
+    "overflow_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o305.collectToPython.",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "HashAggregateTransformer",
+        "ProjectExecTransformer",
+        "ShuffledHashJoinExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "Sort"
+      ]
+    },
+    "divide_by_zero_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o342.collectToPython.",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "HashAggregateTransformer",
+        "ProjectExecTransformer",
+        "ShuffledHashJoinExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "Sort"
+      ]
+    },
+    "invalid_cast_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "An error occurred while calling o382.collectToPython.",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": false,
+      "native_ops": [
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "HashAggregateTransformer",
+        "ProjectExecTransformer",
+        "ShuffledHashJoinExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer",
+        "InputIteratorTransformer",
+        "ColumnarExchange",
+        "VeloxResizeBatches",
+        "ProjectExecTransformer",
+        "FilterExecTransformer",
+        "FileFileSourceScanExecTransformer"
+      ],
+      "jvm_ops": [
+        "Sort"
+      ]
+    }
+  }
 }

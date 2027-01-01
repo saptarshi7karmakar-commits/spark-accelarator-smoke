@@ -3,13 +3,13 @@
   "spark": "4.0.5",
   "ansi": "true",
   "plugins": "",
-  "median_s": 0.066,
+  "median_s": 0.069,
   "all_s": [
-    0.099,
-    0.067,
-    0.066,
-    0.053,
-    0.06
+    0.069,
+    0.065,
+    0.062,
+    0.086,
+    0.078
   ],
   "native_ops": [],
   "jvm_ops": [
@@ -40,5 +40,142 @@
       "2500",
       "12502500"
     ]
-  ]
+  ],
+  "ansi_checks": {
+    "overflow": {
+      "status": "error",
+      "value": null,
+      "error_class": "ARITHMETIC_OVERFLOW",
+      "error_message": "[ARITHMETIC_OVERFLOW] long overflow. Use 'try_add' to tolerate overflow and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22003",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "divide_by_zero": {
+      "status": "error",
+      "value": null,
+      "error_class": "DIVIDE_BY_ZERO",
+      "error_message": "[DIVIDE_BY_ZERO] Division by zero. Use `try_divide` to tolerate divisor being 0 and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22012",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "invalid_cast": {
+      "status": "error",
+      "value": null,
+      "error_class": "CAST_INVALID_INPUT",
+      "error_message": "[CAST_INVALID_INPUT] The value '1x' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQ",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "HashAggregate",
+        "Exchange",
+        "HashAggregate",
+        "Project",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "overflow_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": "ARITHMETIC_OVERFLOW",
+      "error_message": "[ARITHMETIC_OVERFLOW] long overflow. Use 'try_add' to tolerate overflow and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22003",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "divide_by_zero_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": "DIVIDE_BY_ZERO",
+      "error_message": "[DIVIDE_BY_ZERO] Division by zero. Use `try_divide` to tolerate divisor being 0 and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22012",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    },
+    "invalid_cast_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": "CAST_INVALID_INPUT",
+      "error_message": "[CAST_INVALID_INPUT] The value '0x4' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. S",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": true,
+      "native_ops": [],
+      "jvm_ops": [
+        "Sort",
+        "Exchange",
+        "HashAggregate",
+        "HashAggregate",
+        "Project",
+        "SortMergeJoin",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan",
+        "Sort",
+        "Exchange",
+        "Filter",
+        "ColumnarToRow",
+        "FileScan"
+      ]
+    }
+  }
 }

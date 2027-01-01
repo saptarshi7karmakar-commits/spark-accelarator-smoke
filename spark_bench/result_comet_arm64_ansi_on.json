@@ -3,13 +3,13 @@
   "spark": "4.0.5",
   "ansi": "true",
   "plugins": "org.apache.spark.CometPlugin",
-  "median_s": 0.064,
+  "median_s": 0.053,
   "all_s": [
-    0.085,
-    0.074,
-    0.059,
-    0.064,
-    0.053
+    0.065,
+    0.055,
+    0.053,
+    0.045,
+    0.039
   ],
   "native_ops": [
     "CometColumnarToRow",
@@ -40,5 +40,133 @@
       "2500",
       "12502500"
     ]
-  ]
+  ],
+  "ansi_checks": {
+    "overflow": {
+      "status": "error",
+      "value": null,
+      "error_class": "ARITHMETIC_OVERFLOW",
+      "error_message": "[ARITHMETIC_OVERFLOW] long overflow. Use 'try_add' to tolerate overflow and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22003",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": true,
+      "native_ops": [
+        "CometHashAggregate",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometProject",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    },
+    "divide_by_zero": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "'NoneType' object has no attribute 'contextType'",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": false,
+      "native_ops": [
+        "CometHashAggregate",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometProject",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    },
+    "invalid_cast": {
+      "status": "error",
+      "value": null,
+      "error_class": "CAST_INVALID_INPUT",
+      "error_message": "[CAST_INVALID_INPUT] The value '1x' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. SQ",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": true,
+      "native_ops": [
+        "CometHashAggregate",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometProject",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    },
+    "overflow_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": "ARITHMETIC_OVERFLOW",
+      "error_message": "[ARITHMETIC_OVERFLOW] long overflow. Use 'try_add' to tolerate overflow and return NULL instead. If necessary set \"spark.sql.ansi.enabled\" to \"false\" to bypass this error. SQLSTATE: 22003",
+      "expected": "error:ARITHMETIC_OVERFLOW",
+      "passed": true,
+      "native_ops": [
+        "CometSort",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometHashAggregate",
+        "CometProject",
+        "CometSortMergeJoin",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    },
+    "divide_by_zero_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": null,
+      "error_message": "'NoneType' object has no attribute 'contextType'",
+      "expected": "error:DIVIDE_BY_ZERO",
+      "passed": false,
+      "native_ops": [
+        "CometSort",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometHashAggregate",
+        "CometProject",
+        "CometSortMergeJoin",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    },
+    "invalid_cast_join_agg": {
+      "status": "error",
+      "value": null,
+      "error_class": "CAST_INVALID_INPUT",
+      "error_message": "[CAST_INVALID_INPUT] The value '0x6' of the type \"STRING\" cannot be cast to \"INT\" because it is malformed. Correct the value as per the syntax, or change its target type. Use `try_cast` to tolerate malformed input and return NULL instead. S",
+      "expected": "error:CAST_INVALID_INPUT",
+      "passed": true,
+      "native_ops": [
+        "CometSort",
+        "CometExchange",
+        "CometHashAggregate",
+        "CometHashAggregate",
+        "CometProject",
+        "CometSortMergeJoin",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan",
+        "CometSort",
+        "CometExchange",
+        "CometFilter",
+        "CometNativeScan"
+      ],
+      "jvm_ops": []
+    }
+  }
 }
